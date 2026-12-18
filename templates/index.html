@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logistics RAG Chatbot</title>
+</head>
+<body>
+    <h1>📦 Chat with Logistics Documents</h1>
+
+    <h3>Upload PDF</h3>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Upload</button>
+    </form>
+
+    <h3>Ask Question</h3>
+    <form method="POST">
+        <input type="text" name="question" placeholder="Enter your question" size="50">
+        <button type="submit">Ask</button>
+    </form>
+
+    {% if message %}
+        <p style="color: green;">{{ message }}</p>
+    {% endif %}
+
+    {% if answer %}
+        <h3>Answer:</h3>
+        <p>{{ answer }}</p>
+    {% endif %}
+</body>
+</html>
